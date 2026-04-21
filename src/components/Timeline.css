@@ -1,0 +1,292 @@
+.timeline-page {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 56px);
+  padding: 30px 28px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+}
+
+.timeline-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 1;
+}
+
+.timeline-top,
+.timeline-drag-note,
+.timeline-scroll {
+  position: relative;
+  z-index: 2;
+}
+
+.timeline-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+.timeline-heading {
+  max-width: 900px;
+}
+
+.timeline-kicker {
+  margin-bottom: 10px;
+  color: #ffc627;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.timeline-title {
+  font-size: clamp(3rem, 6vw, 5.8rem);
+  line-height: 0.94;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: #f7f9fc;
+  text-shadow: 0 0 24px rgba(215, 38, 61, 0.25);
+  margin-bottom: 16px;
+}
+
+.timeline-text {
+  max-width: 760px;
+  font-size: 1.04rem;
+  line-height: 1.75;
+  color: rgba(235, 240, 248, 0.82);
+}
+
+.timeline-actions {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.timeline-button {
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(255, 198, 39, 0.22);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(215, 38, 61, 0.3), rgba(255, 198, 39, 0.12));
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+}
+
+.timeline-button:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 198, 39, 0.42);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.28);
+}
+
+.timeline-drag-note {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.93rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  backdrop-filter: blur(8px);
+}
+
+.timeline-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: 100%;
+  cursor: grab;
+  user-select: none;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 198, 39, 0.6) rgba(255, 255, 255, 0.08);
+}
+
+.timeline-scroll.dragging {
+  cursor: grabbing;
+}
+
+.timeline-scroll::-webkit-scrollbar {
+  height: 10px;
+}
+
+.timeline-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+}
+
+.timeline-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, rgba(215, 38, 61, 0.78), rgba(255, 198, 39, 0.78));
+  border-radius: 999px;
+}
+
+.timeline-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 42px;
+  min-width: max-content;
+  padding: 250px 26px;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(215, 38, 61, 0.45),
+    rgba(255, 198, 39, 0.95),
+    rgba(215, 38, 61, 0.45)
+  );
+  box-shadow: 0 0 25px rgba(255, 198, 39, 0.22);
+}
+
+.timeline-item {
+  position: relative;
+  width: 430px;
+  flex: 0 0 430px;
+}
+
+.timeline-item.top {
+  transform: translateY(-190px);
+}
+
+.timeline-item.bottom {
+  transform: translateY(190px);
+}
+
+.timeline-item::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 3px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(255, 198, 39, 0.95), rgba(215, 38, 61, 0.95));
+  box-shadow: 0 0 18px rgba(255, 198, 39, 0.22);
+}
+
+.timeline-item.top::after {
+  top: calc(100% + 6px);
+  height: 136px;
+}
+
+.timeline-item.bottom::after {
+  bottom: calc(100% + 6px);
+  height: 136px;
+}
+
+.timeline-node {
+  position: absolute;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffc627;
+  border: 3px solid #ffffff;
+  box-shadow:
+    0 0 0 8px rgba(215, 38, 61, 0.16),
+    0 0 22px rgba(255, 198, 39, 0.38);
+}
+
+.timeline-item.top .timeline-node {
+  top: calc(100% + 136px);
+  transform: translate(-50%, -50%);
+}
+
+.timeline-item.bottom .timeline-node {
+  bottom: calc(100% + 136px);
+  transform: translate(-50%, 50%);
+}
+
+.timeline-card {
+  overflow: hidden;
+  border-radius: 28px;
+  background: rgba(12, 16, 25, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.42);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.timeline-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(255, 198, 39, 0.28);
+  box-shadow: 0 34px 80px rgba(0, 0, 0, 0.5);
+}
+
+.timeline-image-box {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+}
+
+.timeline-image-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(4, 6, 12, 0.5) 100%);
+}
+
+.timeline-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.timeline-year {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(10, 14, 22, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffc627;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.timeline-card-body {
+  padding: 18px 22px 24px;
+}
+
+.timeline-index {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: rgba(255, 198, 39, 0.78);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+}
+
+.timeline-card-body h3 {
+  font-size: 1.55rem;
+  line-height: 1.18;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #f8fafc;
+}
